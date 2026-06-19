@@ -12,10 +12,12 @@ A local browser-based tool to compile weekly status reports for a GitHub team. I
 ```bash
 git clone https://github.com/henry-wicaksono/team-status-reporter.git
 cd team-status-reporter
-python3 report_ui.py
+make start
 ```
 
 Open **http://127.0.0.1:8765** in your browser.
+
+> Alternatively: `python3 report_ui.py` if you don't have `make`.
 
 ## Usage
 
