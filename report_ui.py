@@ -276,6 +276,9 @@ function libraryFromTitle(title) {
   return match ? match[1].trim() : "unknown";
 }
 function prLibrary(pr) { return (!pr.library || pr.library === "unknown") ? libraryFromTitle(pr.title) : pr.library; }
+function formatPrTitle(title) {
+  return String(title || "").replace(/^(\s*[a-zA-Z][a-zA-Z0-9-]*)\s*\([^)]+\)\s*!?:\s*/, "$1 — ");
+}
 
 async function init() {
   $("start").value = addDaysIso(-7);
@@ -477,7 +480,7 @@ function sortedLibraries(sectionSummary) {
 }
 
 function sortedPrs(prs) {
-  return prs.slice().sort((a,b) => String(a.merged_at || "").localeCompare(String(b.merged_at || "")) || a.number - b.number);
+  return prs.slice().sort((a,b) => String(a.title || "").localeCompare(String(b.title || "")) || a.number - b.number);
 }
 
 function addPrList(lines, prs, indentLevel) {
@@ -488,7 +491,7 @@ function addPrList(lines, prs, indentLevel) {
     return;
   }
   sorted.forEach((pr, prIndex) => {
-    lines.push(`${indent}${prIndex + 1}. [#${pr.number}](${pr.url}): ${escapeMd(pr.title)}`);
+    lines.push(`${indent}${prIndex + 1}. [#${pr.number}](${pr.url}): ${escapeMd(formatPrTitle(pr.title))}`);
   });
 }
 
